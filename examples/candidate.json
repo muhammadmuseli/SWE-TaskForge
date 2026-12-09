@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "submitted_ids": [
+    "demo-1",
+    "demo-2",
+    "demo-3"
+  ],
+  "resolved_ids": [
+    "demo-2"
+  ],
+  "unresolved_ids": [
+    "demo-1"
+  ],
+  "error_ids": [
+    "demo-3"
+  ],
+  "empty_patch_ids": [],
+  "infra_failure_ids": [
+    "demo-3"
+  ],
+  "ambiguous_failure_ids": []
+}
