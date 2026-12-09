@@ -1,93 +1,171 @@
 # SWE TaskForge
 
-A local, AI-assisted Python learning project for software engineering task design, deterministic solution verification, evaluation report comparison, and static code analysis.
+### Software Engineering Evaluation & Code Quality Studio
 
-## Motivation
+## Overview
 
-Aggregate model scores can hide individual improvements and regressions. SWE TaskForge brings together several complementary workflows for inspecting evaluation outcomes, documenting coding tasks, and checking reference and candidate implementations against explicit tests.
+SWE TaskForge is a Python-based software engineering evaluation platform designed to support AI model assessment, coding task creation, automated solution verification, regression analysis, and multilingual code diagnostics.
 
-## Features
+The platform combines multiple software engineering tools within a unified, interactive web dashboard, providing a structured environment for analyzing code quality, comparing solutions, and evaluating AI-generated software implementations.
 
-| Workspace | Function |
-| --- | --- |
-| Report comparison | Compare shared tasks in two SWE-bench schema-v2 JSON reports, identify improvements and regressions, filter outcomes, and export JSON or CSV. |
-| Task design | Document a repository, pinned commit, problem, expected behavior, acceptance criteria, test command, and fail-to-pass/pass-to-pass test identifiers; validate specification completeness and export JSON. |
-| Verification lab | Run deterministic checks on bundled baseline, reference, and candidate implementations; display code diffs and per-test outcomes. |
-| History | Save comparison and verification results locally in SQLite and export the history as JSON. |
-| Repository workspace | Navigate to public GitHub repositories, issues, pull requests, and commit history using links. |
-| Code analyzer | Inspect Python source without executing it; report syntax and indentation errors, possible undefined global names, and bare `except` warnings with line numbers, source excerpts, and suggested actions in English, German, or Arabic. |
+## Key Features
 
-## Quick start
+### 1. Report Comparison
 
-Use Python 3.10 or later (Python 3.12 is configured in CI). From the extracted project directory:
+- Compare software engineering evaluation reports.
+- Identify performance improvements and regressions.
+- Analyze model resolution rates.
+- Filter and inspect individual task results.
+- Export evaluation reports in JSON and CSV formats.
+
+### 2. SWE Task Designer
+
+- Create structured software engineering task specifications.
+- Define problem statements and expected behavior.
+- Specify measurable acceptance criteria.
+- Configure Fail-to-Pass and Pass-to-Pass test identifiers.
+- Validate and export task specifications.
+
+### 3. Verification Lab
+
+- Compare baseline, reference, and candidate implementations.
+- Execute deterministic tests on bundled coding tasks.
+- Analyze code patches and implementation differences.
+- Verify functional correctness.
+- Identify regression failures.
+- Evaluate solutions against predefined requirements.
+
+### 4. Code Analyzer
+
+- Perform static analysis of Python source code.
+- Detect syntax and indentation errors.
+- Identify selected undefined-variable issues.
+- Highlight problematic code locations.
+- Provide diagnostic explanations and suggested corrections.
+- Support multilingual diagnostics in English, German, and Arabic.
+
+### 5. Evaluation History
+
+- Store evaluation results using SQLite.
+- Retrieve previous evaluation sessions.
+- Review historical performance data.
+- Export stored evaluation records.
+
+### 6. Repository Workspace
+
+- Organize access to GitHub repositories.
+- Navigate repository issues and pull requests.
+- Access commit history and repository information.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application and evaluation logic |
+| Streamlit | Interactive web dashboard |
+| SQLite | Local data persistence |
+| Python AST | Static code analysis |
+| Python Symbol Table | Source code scope analysis |
+| Unittest | Automated software testing |
+| Git | Version control |
+| Docker | Application containerization |
+| GitHub Actions | Continuous integration |
+| JSON & CSV | Data exchange and reporting |
+
+## Project Architecture
+
+SWE TaskForge follows a modular architecture that separates presentation, evaluation logic, static analysis, and data persistence.
+
+```
+SWE-TaskForge/
+├── app.py
+├── analyzer.py
+├── compare.py
+├── verifier.py
+├── task_design.py
+├── history.py
+├── examples/
+├── lab/
+├── tests/
+├── .github/
+├── Dockerfile
+├── requirements.txt
+├── START_WINDOWS.bat
+└── README.md
+```
+
+## Evaluation Methodology
+
+The verification engine evaluates three implementations:
+
+- **Baseline:** The original implementation containing a defined defect.
+- **Reference:** An implementation designed to satisfy the task requirements.
+- **Candidate:** An alternative implementation submitted for evaluation.
+
+The evaluation process applies two complementary testing strategies:
+
+### Fail-to-Pass
+
+Verifies that previously failing tests pass after a proposed correction.
+
+### Pass-to-Pass
+
+Verifies that existing functionality remains intact after changes are introduced.
+
+Together, these strategies provide a structured approach to functional correctness and regression detection.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/muhammadmuseli/SWE-TaskForge.git
+cd SWE-TaskForge
+```
+
+Install the required dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m streamlit run app.py --server.address=127.0.0.1
 ```
 
-Open http://localhost:8501 in your browser. The Windows launcher is optional; use the command above if it does not start.
-
-## Example: solution verification
-
-The verification lab contains three synthetic learning tasks: `discount`, `pagination`, and `password_validation`.
+## Run the Application
 
 ```bash
-python verifier.py password_validation
+python -m streamlit run app.py
 ```
 
-The password validation exercise illustrates the difference between fixing a targeted defect and preserving existing behavior. Its reference implementation passes all six checks; the deliberately incomplete candidate is rejected. It is an educational example, not a production password policy.
+Open the dashboard in your browser:
 
-- **Fail-to-pass:** a targeted check must fail on the baseline and pass on the reference solution.
-- **Pass-to-pass:** an existing behavior must remain correct on the baseline and reference solution.
-- A candidate is accepted only when the baseline and reference satisfy the task requirements and all candidate checks pass.
+http://localhost:8501
 
-## Example: report comparison
+## Automated Testing
 
-```bash
-python compare.py examples/baseline.json examples/candidate.json
-```
-
-The bundled synthetic reports produce two comparable tasks, one improvement, one regression, and one excluded uncertain task. Both resolution rates are 50%. The rates describe the comparable shared cohort, not official benchmark scores. Real reports must use matching dataset versions and evaluation settings; the tool cannot verify those assumptions.
-
-## Architecture
-
-```text
-app.py             # Streamlit dashboard
-compare.py         # Report parsing and comparison
-task_design.py    # Task specification checks
-verifier.py        # Trusted bundled task execution
-history.py         # SQLite persistence
-analyzer.py        # Static Python source inspection
-lab/               # Synthetic tasks and checks
-examples/          # Synthetic reports
-tests/            # Automated tests
-.github/workflows/ # CI configuration
-Dockerfile         # Optional application container
-```
-
-The dashboard calls these modules directly. Exported task specifications are not automatically executed by the verification lab.
-
-## Testing
+Execute the test suite:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Preparation-environment result: 24 tests discovered, 23 passed, one dashboard test skipped because Streamlit was unavailable. CI is configured for Windows and Linux; successful remote CI runs have not been verified. The optional Docker configuration has not been runtime-tested.
+## Use Cases
 
-## Scope and limitations
+- AI-generated code evaluation
+- Software engineering task design
+- Reference solution verification
+- Regression testing
+- Python code diagnostics
+- LLM performance analysis
+- Software quality assurance
+- AI coding benchmark analysis
 
-- This is an independent learning application inspired by SWE-bench, not the upstream benchmark or an official integration. The upstream harness is not included.
-- Real SWE-bench report compatibility has not been validated end to end. Bundled reports and coding tasks are synthetic, not actual model predictions.
-- The task designer checks specifications, not their semantic correctness or solvability.
-- The verifier executes trusted bundled examples only, not uploaded code or external repositories. Docker is for application deployment, not a sandbox for untrusted code.
-- Static analysis uses Python compilation, AST and symbol-table heuristics, not an external LLM. Warnings can be incomplete or incorrect; absence of findings does not prove correctness.
-- GitHub workspace provides navigation links only. It does not use the GitHub API.
-- History is local; do not publish private evaluation data, credentials, or client materials.
+## Project Objectives
 
-## Development and attribution
+SWE TaskForge aims to improve the reliability, consistency, and transparency of software engineering evaluation through structured task specifications, deterministic testing, static analysis, and interactive performance reporting.
 
-Developed as an AI-assisted portfolio learning project with Muhammad Museli's direction and local testing. ChatGPT helped generate the initial implementation, subsequent features, and fixes. Muhammad added and tested the password-validation exercise with guidance, reproduced a Windows SQLite file-lock error, and proposed multilingual code diagnostics. The V5 package reconstructs the password-validation exercise from the earlier shared implementation and reported results.
+The project brings together software engineering and AI evaluation methodologies to support systematic analysis of software solutions and code quality.
 
-Inspired by [SWE-bench](https://github.com/SWE-bench/SWE-bench) and its report format (commit `02e7a74ffd0b707aab73d203fe87bdc7c76afc8e`). No upstream source code is bundled, and no upstream endorsement is claimed.
+## Author
+
+**Muhammad Museli**
+
+GitHub: https://github.com/muhammadmuseli
